@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { width: 794px; height: 1120px; overflow: hidden; position: relative; margin: 0 auto;
+           font-family: Arial, sans-serif; font-size: 14px; background-color: #e8eaf6;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { background-color: #283593; color: white; padding: 18px; text-align: center; }
+    header h1 { margin: 4px 0; }
+    nav { background-color: #1a237e; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #283593; margin: 4px 0 6px; }
+    .box { background-color: white; border: 1px solid #283593; border-left: 6px solid #283593; padding: 4px 16px 8px; margin: 10px 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background-color: #283593; color: white; padding: 6px; }
+    td { border: 1px solid #283593; padding: 6px; text-align: center; }
+    footer { position: absolute; bottom: 0; width: 100%; background-color: #1a237e; color: white; text-align: center; padding: 14px 0; }
+    table.f td { border: none; text-align: left; padding: 7px 6px; }
+    td.l { font-weight: bold; color: #283593; width: 17%; }
+    input[type=text], input[type=password], input[type=date], select { padding: 5px; border: 1px solid #283593; width: 190px; }
+    textarea { width: 560px; border: 1px solid #283593; padding: 5px; }
+    input[type=submit] { background-color: #283593; color: white; padding: 8px 22px; border: none; }
+    input[type=reset] { background-color: #c62828; color: white; padding: 8px 22px; border: none; }
+    input[type=button] { background-color: #555; color: white; padding: 8px 22px; border: none; }
+    .btns { margin: 8px 6px; }
+    li { padding: 2px 0; }  
+    </style>
+</head>
+<body>
+  <header><h1>Student Registration Form</h1><p>Chitkara University - Online Admission Portal</p></header>
+  <nav><a href="#">Home</a> <a href="#">Courses</a> <a href="#">Register</a> <a href="#">Contact</a></nav>
+  <div class="box">
+    <h2>Personal Details</h2>
+    <form action="#" method="post">
+      <table class="f">
+        <tr><td class="l">Full Name:</td><td><input type="text" name="name"></td>
+            <td class="l">Father's Name:</td><td><input type="text" name="father"></td></tr>
+        <tr><td class="l">Roll No:</td><td><input type="text" name="roll"></td>
+            <td class="l">Date of Birth:</td><td><input type="date" name="dob"></td></tr>
+        <tr><td class="l">Email:</td><td><input type="text" name="email"></td>
+            <td class="l">Mobile:</td><td><input type="text" name="mobile"></td></tr>
+        <tr><td class="l">Password:</td><td><input type="password" name="pass"></td>
+            <td class="l">Confirm Password:</td><td><input type="password" name="cpass"></td></tr>
+        <tr><td class="l">Gender:</td>
+            <td colspan="3"><input type="radio" name="gender" value="Female"> Female
+              <input type="radio" name="gender" value="Male"> Male
+              <input type="radio" name="gender" value="Other"> Other</td></tr>
+      </table>
+      <h2>Academic Details</h2>
+      <table class="f">
+        <tr><td class="l">Course:</td><td><select name="course"><option>B.E. CSE</option><option>B.E. ECE</option><option>B.E. ME</option></select></td>
+            <td class="l">Semester:</td><td><select name="sem"><option>1st</option><option>2nd</option><option>3rd</option></select></td></tr>
+        <tr><td class="l">Hobbies:</td>
+            <td colspan="3"><input type="checkbox" name="h1"> Coding <input type="checkbox" name="h2"> Music
+              <input type="checkbox" name="h3"> Sports <input type="checkbox" name="h4"> Reading
+              <input type="checkbox" name="h5"> Travel</td></tr>
+        <tr><td class="l">Address:</td><td colspan="3"><textarea name="address" rows="3"></textarea></td></tr>
+        <tr><td class="l">Comments:</td><td colspan="3"><textarea name="comments" rows="3"></textarea></td></tr>
+      </table>
+      <p class="btns"><input type="checkbox" name="agree"> I confirm that the above details are correct.</p>
+      <p class="btns"><input type="submit" value="Register"> <input type="reset" value="Clear"> <input type="button" value="Cancel"></p>
+    </form>
+  </div>
+  <div class="box">
+    <h2>Instructions</h2>
+    <ol><li>Fill all the fields carefully.</li><li>Use your university email address.</li><li>Click Register to submit the form.</li></ol>
+  </div>
+  <footer>Chitkara University | Admissions Helpdesk: admissions@chitkara.edu.in</footer>
+</body>
+</html>
+
+
