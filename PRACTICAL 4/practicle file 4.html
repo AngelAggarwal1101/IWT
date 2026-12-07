@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Information</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { width: 794px; height: 1120px; overflow: hidden; position: relative; margin: 0 auto;
+           font-family: Arial, sans-serif; font-size: 14px; background-color: #e9f7ef;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { background-color: #1e8449; color: white; padding: 18px; text-align: center; }
+    header h1 { margin: 4px 0; }
+    nav { background-color: #145a32; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #1e8449; margin: 4px 0 6px; }
+    .box { background-color: white; border: 1px solid #1e8449; border-left: 6px solid #1e8449; padding: 4px 16px 8px; margin: 10px 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background-color: #1e8449; color: white; padding: 6px; }
+    td { border: 1px solid #1e8449; padding: 6px; text-align: center; }
+    footer { position: absolute; bottom: 0; width: 100%; background-color: #145a32; color: white; text-align: center; padding: 14px 0; }
+    ol li, ul li { padding: 2px 0; }
+    nav a { margin: 0 16px; }  </style>
+</head>
+<body>
+  <header><h1>B.E. (CSE) - Semester 1</h1><p>Course Information Page</p></header>
+  <nav><a href="#subjects">Subjects</a> <a href="#types">Subject Types</a> <a href="#timetable">Time Table</a> <a href="#dates">Dates</a></nav>
+  <div class="box" id="subjects">
+    <h2>Subjects (Ordered List)</h2>
+    <ol><li>Introduction to Web Technologies</li><li>Programming in C</li><li>Engineering Mathematics</li><li>Engineering Physics</li><li>Communication Skills</li></ol>
+  </div>
+  <div class="box" id="types">
+    <h2>Subject Types (Nested List)</h2>
+    <ul>
+      <li>Theory Subjects
+        <ul><li>Mathematics</li><li>Physics</li><li>Communication Skills</li></ul></li>
+      <li>Lab Subjects
+        <ul><li>Web Technologies Lab</li><li>C Programming Lab</li></ul></li>
+    </ul>
+  </div>
+  <div class="box" id="timetable">
+    <h2>Weekly Time Table</h2>
+    <table>
+      <tr><th>Day</th><th>9:00 AM</th><th>10:00 AM</th><th>11:00 AM</th><th>12:00 PM</th></tr>
+      <tr><td>Monday</td><td>Web Tech</td><td>C Programming</td><td>Maths</td><td>Physics</td></tr>
+      <tr><td>Tuesday</td><td>Maths</td><td>Web Tech</td><td>Communication</td><td>C Programming</td></tr>
+      <tr><td>Wednesday</td><td>Physics</td><td>Maths</td><td colspan="2">Web Technologies Lab</td></tr>
+      <tr><td>Thursday</td><td>C Programming</td><td>Communication</td><td colspan="2">C Programming Lab</td></tr>
+      <tr><td>Friday</td><td>Web Tech</td><td>Physics</td><td>Maths</td><td>Library</td></tr>
+    </table>
+  </div>
+  <div class="box" id="dates">
+    <h2>Important Dates and Credits</h2>
+    <table>
+      <tr><th>Subject</th><th>Credits</th><th>Exam Month</th></tr>
+      <tr><td>Introduction to Web Technologies</td><td>4</td><td>December</td></tr>
+      <tr><td>Programming in C</td><td>4</td><td>December</td></tr>
+      <tr><td>Engineering Mathematics</td><td>3</td><td>December</td></tr>
+    </table>
+    <p>More details: <a href="https://www.chitkara.edu.in" target="_blank">Chitkara University</a> | <a href="#subjects">Back to top</a></p>
+  </div>
+  <footer>Chitkara University | Department of CSE | Session 2026-27</footer>
+</body>
+</html>
+ 
