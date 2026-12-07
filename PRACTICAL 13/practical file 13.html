@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Cards - Box Model</title>
+  <style>
+	html, body { margin: 0; padding: 0; }
+	body { width: 794px; height: 1120px; overflow: hidden; position: relative; margin: 0 auto;
+       	font-family: Arial, sans-serif; font-size: 14px; background-color: #e3f2fd;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	* { box-sizing: border-box; }
+	header { background-color: #0d47a1; color: white; text-align: center; padding: 18px; }
+	header h1 { margin: 0; }
+	.section { background-color: white; margin: 12px 20px; padding: 10px 16px; border: 1px solid #0d47a1; }
+	h2 { color: #0d47a1; margin: 2px 0 8px; font-size: 18px; }
+	.card { display: inline-block; vertical-align: top; width: 220px; height: 250px;
+        	margin: 8px 12px 8px 0; padding: 10px; border: 3px solid #0d47a1;
+            background-color: #f5f9ff; text-align: center; }
+	.card img { width: 100%; height: 110px; }
+	.card h3 { margin: 8px 0 2px; color: #0d47a1; }
+	.price { color: #c62828; font-weight: bold; font-size: 18px; }
+	.card button { background-color: #0d47a1; color: white; border: none; padding: 7px 18px; margin-top: 6px; }
+	.b1, .b2 { display: inline-block; width: 300px; height: 90px; padding: 20px; border: 8px solid #ef6c00;
+           	margin: 6px 14px 6px 0; background-color: #ffe0b2; vertical-align: top; }
+	.b1 { box-sizing: content-box; }
+	.b2 { box-sizing: border-box; }
+	.m { background-color: #ffcc80; padding: 8px; text-align: center; font-weight: bold; }
+	.bo { background-color: #ef9a9a; padding: 8px; border: 3px solid #b71c1c; }
+	.pa { background-color: #a5d6a7; padding: 8px; }
+	.co { background-color: #90caf9; padding: 8px; }
+	table { width: 100%; border-collapse: collapse; }
+	th { background-color: #0d47a1; color: white; padding: 5px; }
+	td { border: 1px solid #0d47a1; padding: 5px; text-align: center; }
+	footer { position: absolute; bottom: 0; width: 100%; background-color: #0d47a1; color: white; text-align: center; padding: 14px 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Our Products</h1><p>Product card layout using the CSS box model</p></header>
+  <div class="section">
+	<h2>Product Cards</h2>
+	<div class="card"><img src="prod1.jpg" alt="Headphones"><h3>Headphones</h3><p>Wireless, 20 hr battery</p><span class="price">Rs. 1,999</span><br><button>Buy Now</button></div><div class="card"><img src="prod2.jpg" alt="Smart watch"><h3>Smart Watch</h3><p>Heart rate, 7 day battery</p><span class="price">Rs. 2,499</span><br><button>Buy Now</button></div><div class="card"><img src="prod3.jpg" alt="Backpack"><h3>Laptop Backpack</h3><p>Waterproof, 30 litre</p><span class="price">Rs. 1,299</span><br><button>Buy Now</button></div>
+  </div>
+  <div class="section">
+	<h2>box-sizing Comparison</h2>
+	<div class="b1">content-box: width 300px + padding 40px + border 16px = 356px wide</div><div class="b2">border-box: padding and border are inside the 300px width</div>
+  </div>
+  <div class="section">
+	<h2>The CSS Box Model</h2>
+	<div class="m">Margin<div class="bo">Border<div class="pa">Padding<div class="co">Content</div></div></div></div>
+  </div>
+  <div class="section">
+	<h2>Box Model Properties Used</h2>
+	<table>
+      <tr><th>Property</th><th>Purpose</th><th>Value in this page</th></tr>
+      <tr><td>margin</td><td>Space outside the border</td><td>8px 12px 8px 0</td></tr>
+      <tr><td>padding</td><td>Space inside the border</td><td>10px</td></tr>
+      <tr><td>border</td><td>Line around the box</td><td>3px solid #0d47a1</td></tr>
+      <tr><td>width / height</td><td>Size of the box</td><td>220px / 250px</td></tr>
+	</table>
+  </div>
+  <footer> 2026 Angel Aggarwal | CSS Box Model and box-sizing</footer>
+</body>
+</html>
+ 
