@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Student Page</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { width: 794px; height: 1120px; overflow: hidden; position: relative; margin: 0 auto;
+        font-family: Arial, sans-serif; font-size: 14px; background-color: #f3e5f5;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { background-color: #4a148c; color: white; padding: 18px; text-align: center; }
+    header h1 { margin: 4px 0; }
+    nav { background-color: #6a1b9a; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #4a148c; margin: 4px 0 6px; }
+    .box { background-color: white; border: 1px solid #4a148c; border-left: 6px solid #4a148c; padding: 4px 16px 8px; margin: 10px 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background-color: #4a148c; color: white; padding: 6px; }
+    td { border: 1px solid #4a148c; padding: 6px; text-align: center; }
+    footer { position: absolute; bottom: 0; width: 100%; background-color: #6a1b9a; color: white; text-align: center; padding: 14px 0; }
+    .skip { background-color: #fff176; padding: 4px 10px; display: block; }
+    a:focus, input:focus, button:focus { outline: 3px solid #ff6f00; }
+    input[type=text], input[type=email], select { padding: 5px; width: 260px; border: 1px solid #4a148c; }
+    textarea { width: 90%; border: 1px solid #4a148c; padding: 5px; }
+    button { background-color: #4a148c; color: white; padding: 8px 22px; border: none; }
+    td { text-align: left; } caption { font-weight: bold; color: #4a148c; padding: 4px; }
+    p { margin: 4px 0 6px; }  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header><h1>Accessible Student Page</h1><p>Designed to be usable by everyone</p></header>
+  <nav aria-label="Main navigation"><a href="#main" tabindex="1">Home</a> <a href="#profile" tabindex="2">Profile</a> <a href="#contact" tabindex="3">Contact</a> <a href="#features" tabindex="4">Features</a></nav>
+  <main id="main">
+    <div class="box" id="profile">
+    <h2>Student Profile</h2>
+    <img src="student.jpg" alt="Photo of Angel Aggarwal, B.E. CSE student" width="100" align="right">
+    <p>Name: Angel Aggarwal<br>Roll No: 2610990958<br>Group: G16B<br>Course: B.E. (CSE), Semester 1</p>
+    <p>This page uses alt text, labels, keyboard navigation and high-contrast colours.</p>
+    </div>
+    <div class="box" id="contact">
+    <h2>Contact Form</h2>
+    <form>
+        <label for="sname">Full Name:</label><br>
+        <input type="text" id="sname" name="sname" required aria-required="true"><br><br>
+        <label for="smail">Email:</label><br>
+        <input type="email" id="smail" name="smail" required><br><br>
+        <fieldset>
+          <legend>Preferred Contact Method</legend>
+        <input type="radio" id="em" name="pc"><label for="em"> Email</label>
+        <input type="radio" id="ph" name="pc"><label for="ph"> Phone</label>
+        </fieldset><br>
+        <label for="msg">Message:</label><br>
+        <textarea id="msg" name="msg" rows="2"></textarea><br><br>
+        <button type="submit">Send</button>
+    </form>
+    </div>
+    <div class="box" id="features">
+      <h2>Accessibility Features Used</h2>
+    <table>
+        <caption>Features and their benefits</caption>
+        <tr><th scope="col">Feature</th><th scope="col">Benefit</th></tr>
+        <tr><td>alt text on images</td><td>Screen readers describe pictures</td></tr>
+        <tr><td>label for each input</td><td>Clear form fields, bigger click area</td></tr>
+        <tr><td>tabindex and skip link</td><td>Keyboard-only navigation</td></tr>
+        <tr><td>semantic tags</td><td>Easy to understand page structure</td></tr>
+    </table>
+    </div>
+  </main>
+  <footer><p>2026 Chitkara University | Accessibility Help: access@chitkara.edu.in</p></footer>
+</body>
+</html>
+
