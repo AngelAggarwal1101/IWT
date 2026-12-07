@@ -1,0 +1,75 @@
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { width: 794px; height: 1120px; overflow: hidden; position: relative; margin: 0 auto;
+           font-family: Arial, sans-serif; font-size: 14px; background-color: #e3f2fd;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { background-color: #0d47a1; color: white; padding: 18px; text-align: center; }
+    header h1 { margin: 4px 0; }
+    nav { background-color: #1565c0; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #0d47a1; margin: 4px 0 6px; }
+    .box { background-color: white; border: 1px solid #0d47a1; border-left: 6px solid #0d47a1; padding: 4px 16px 8px; margin: 10px 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background-color: #0d47a1; color: white; padding: 6px; }
+    td { border: 1px solid #0d47a1; padding: 6px; text-align: center; }
+    footer { position: absolute; bottom: 0; width: 100%; background-color: #1565c0; color: white; text-align: center; padding: 14px 0; }
+    button { background-color: #0d47a1; color: white; padding: 8px 18px; border: none; }
+    button.grn { background-color: #2e7d32; }
+    textarea { width: 95%; border: 1px solid #0d47a1; padding: 5px; }
+    #msg { color: #2e7d32; font-weight: bold; margin: 8px 0 0; }
+    .stat { display: inline-block; width: 150px; padding: 8px; margin: 6px 6px 6px 0; color: white; text-align: center; font-size: 13px; }
+    .stat b { font-size: 24px; }
+    .s1 { background-color: #1565c0; } .s2 { background-color: #2e7d32; } .s3 { background-color: #ef6c00; } .s4 { background-color: #c62828; }
+    .clr { margin: 4px 0; }
+    td { text-align: left; } li { padding: 2px 0; }  </style>
+</head>
+<body>
+  <header><h1>Student Portal</h1><p>Chitkara University | Session 2026-27</p></header>
+  <nav><a href="#home">Home</a> <a href="#courses">My Courses</a> <a href="#notices">Notices</a> <a href="#feedback">Feedback</a></nav>
+  <div class="box" id="home">
+    <h2>Welcome, Angel!</h2>
+    <p>Roll No: 2610990958 | Group: G16B | B.E. (CSE) Sem 1</p>
+    <div class="stat s1"><b>88%</b><br>Attendance</div><div class="stat s2"><b>5</b><br>Courses</div><div class="stat s3"><b>8.4</b><br>CGPA</div><div class="stat s4"><b>2</b><br>Pending Tasks</div>
+    <p class="clr"><button type="button" onclick="alert('Attendance: 88%')">View Attendance</button> <button type="button" class="grn">Download Timetable</button></p>
+  </div>
+  <div class="box" id="courses">
+    <h2>My Courses</h2>
+    <table>
+      <tr><th>Course</th><th>Faculty</th><th>Attendance</th></tr>
+      <tr><td>Introduction to Web Technologies</td><td>Dr. Kamal Dhanda</td><td>92%</td></tr>
+      <tr><td>Programming in C</td><td>Faculty A</td><td>85%</td></tr>
+      <tr><td>Engineering Mathematics</td><td>Faculty B</td><td>84%</td></tr>
+    </table>
+  </div>
+  <div class="box" id="notices">
+    <h2>Notices</h2>
+    <ul><li>Practical file submission: 30 November.</li><li>Mid-semester exams start next month.</li><li>Library will remain open till 8:00 PM.</li></ul>
+  </div>
+  <div class="box" id="feedback">
+    <h2>Feedback Form</h2>
+    <form onsubmit="document.getElementById('msg').innerText='Thank you! Feedback submitted.'; return false;">
+      <label for="fb">Your feedback:</label><br>
+      <textarea id="fb" rows="3" required></textarea><br><br>
+      <button type="submit">Submit</button>
+      <p id="msg">Thank you! Feedback submitted.</p>
+    </form>
+  </div>
+  <footer>Chitkara University Student Portal | Help: portal@chitkara.edu.in</footer>
+</body>
+</html>
+ 
+
+
+
+
+ 
+ 
+
+
+
