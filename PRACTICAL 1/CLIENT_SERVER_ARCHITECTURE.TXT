@@ -1,0 +1,113 @@
+Experiment No. 1.
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools
+Theory:
+1. Introduction
+Whenever we open a website such as a college portal, a shopping site or a video platform, two computers are secretly talking to each other. One computer asks for something and the other computer gives it. This simple idea is called the Client–Server Architecture, and it is the foundation of the World Wide Web. Before we learn HTML, it is important to understand how a webpage actually reaches our screen.
+In this experiment we study what a client is, what a server is, how they communicate using the HTTP protocol, and how we can watch this communication ourselves using the Developer Tools that are built into every modern web browser.
+2. What is a Client?
+A client is any device or program that asks for a service or for information. In web technology, the client is usually the web browser (such as Google Chrome, Microsoft Edge, Mozilla Firefox or Safari) running on a laptop, desktop, tablet or mobile phone. The browser has three main jobs: it sends requests to the server, it receives the response, and it displays the response to the user as a nicely formatted webpage.
+Examples of clients: Chrome browser on a laptop, the Instagram app on a phone, and a smart TV app that loads movies from the internet.
+3. What is a Server?
+A server is a powerful computer that is always switched on and connected to the internet. It stores website files (HTML, CSS, images, videos) and databases, and it waits for requests from clients. When a request arrives, the server finds the right information and sends it back. A server does not decide what to show on its own; it only responds when a client asks.
+Examples of servers: a web server that stores webpages (Apache, Nginx), a database server that stores student records, a mail server that handles e-mails, and a file server that stores documents.
+
+4. Client–Server Architecture
+Client–Server Architecture is a model in which the work is divided between two sides. The client is responsible for the user interface (what the user sees and clicks), and the server is responsible for storing, processing and sending data. They communicate over a network such as the internet by exchanging messages. One server can serve thousands of clients at the same time.
+A simple way to understand this is the restaurant analogy shown in Figure 5 at the end of this experiment. The customer is the client, the waiter is the communication protocol, and the kitchen is the server. The customer places an order (request), the kitchen prepares the food, and the waiter brings it back (response).
+5. Characteristics of Client–Server Architecture
+• 	Separation of roles: the client asks, the server answers.
+• 	Centralised data: important data is stored safely at one place (the server), not on every user's device.
+• 	Many clients, one server: a single server can handle many users together.
+• 	Request–response model: communication always starts with a request from the client.
+• 	Easy updates: if the website is changed on the server, all users see the new version at once.
+• 	Better security: the server can check passwords and permissions before giving data.
+6. What is HTTP?
+HTTP stands for HyperText Transfer Protocol. A protocol is a set of rules that both sides agree to follow, just like the rules of a language. HTTP is the set of rules that a browser and a web server use to talk to each other. Its secure version is HTTPS, in which the data is encrypted so that nobody in between can read it. The padlock symbol near the address bar shows that HTTPS is being used.
+HTTP is called a stateless protocol, which means that the server does not remember the previous request. Every request is treated as a fresh one. Websites use cookies and sessions to remember who the user is.
+7. What Happens When We Type a URL?
+A URL (Uniform Resource Locator) is the address of a webpage, for example https://www.chitkara.edu.in/index.html. It has three main parts: the protocol (https), the domain name (www.chitkara.edu.in) and the path (/index.html). The following steps take place within a fraction of a second after we press Enter:
+• 	Step 1 – The user types the URL in the browser and presses Enter.
+• 	Step 2 – The browser asks a DNS (Domain Name System) server for the IP address of the domain, because computers find each other using numbers like 93.184.216.34 and not names.
+• 	Step 3 – The DNS server replies with the IP address of the web server.
+• 	Step 4 – The browser sends an HTTP GET request to that server.
+• 	Step 5 – The server finds the requested file and sends back an HTTP response containing a status code and the HTML page.
+• 	Step 6 – The browser reads the HTML, also requests the CSS, images and scripts mentioned in it, and finally shows the complete page.
+
+8. HTTP Request
+An HTTP request is the message that the client sends to the server. It has a request line (method, path and HTTP version), headers that give extra information (such as the browser name and the language), and an optional body that carries data, for example the values filled in a form. The most commonly used HTTP methods are given below.
+Method
+Purpose
+Example
+GET
+Ask the server for data (read a page)
+Opening a webpage
+POST
+Send data to the server to create something
+Submitting a registration form
+PUT
+Update or replace existing data
+Editing a profile
+DELETE
+Remove data from the server
+Deleting a comment
+
+ 
+Common request headers: Host (the website name), User-Agent (browser and operating system), Accept (the type of content wanted), Cookie (small saved data) and Accept-Language (preferred language).
+9. HTTP Response
+The HTTP response is the reply of the server. It contains a status line (HTTP version, status code and a short message), response headers (such as Content-Type, Content-Length and Date) and the body, which is the actual content like HTML, an image or JSON data. The status code tells us whether the request was successful. The important status code groups and examples are listed below.
+Code
+Meaning
+Simple explanation
+200
+OK
+Everything worked; the page is sent
+301
+Moved Permanently
+The page has a new address
+304
+Not Modified
+Use the saved copy in the browser
+400
+Bad Request
+The server could not understand the request
+403
+Forbidden
+You are not allowed to see this page
+404
+Not Found
+The page does not exist
+500
+Internal Server Error
+Something went wrong on the server
+
+ 
+In general, codes starting with 1 are informational, 2 mean success, 3 mean redirection, 4 mean a client-side error and 5 mean a server-side error.
+10. Types of Client–Server Architecture
+Depending on how many layers are used, client–server systems are of different types. In a 2-tier architecture the client talks directly to the server or database; it is simple and is used in small applications. In a 3-tier architecture, which is used by most websites, there are three layers: the presentation tier (the browser that shows the interface), the application tier (the web server that applies the logic, for example checking a password) and the data tier (the database that stores information). Figure 4 shows this arrangement.
+
+11. Advantages and Disadvantages
+Advantages
+Disadvantages
+Data is centralised and easy to manage
+If the server goes down, all clients are affected
+Easy to update and maintain
+Too many users at once can slow the server
+Better security and access control
+Servers and maintenance can be costly
+Many clients can be served together
+Needs a working network connection
+
+ 
+12. Observing HTTP Using Browser Developer Tools
+Every modern browser has Developer Tools that let us see the request and response of any webpage. To observe them in Google Chrome, follow these steps:
+• 	Open any website, for example the college website, in Chrome.
+• 	Press F12 (or Ctrl + Shift + I, or right-click and choose Inspect) to open Developer Tools.
+• 	Click on the Network tab and reload the page using F5. Every file that the browser requests (HTML, CSS, images, scripts) will appear as a row in the list.
+• 	Click on the first row (the HTML document). In the Headers section, read the Request URL, Request Method (GET) and Status Code (200 OK).
+• 	Scroll down to see the Request Headers (sent by the browser) and the Response Headers (sent by the server).
+• 	Click the Preview or Response tab to see the HTML received from the server, and the Timing tab to see how long each step took.
+Useful columns in the Network tab: Name (file requested), Status (status code), Type (document, image, stylesheet, script), Size (file size) and Time (how long it took).
+13. Conclusion
+In this experiment we learnt that the web works on the client–server model: the browser (client) sends an HTTP request and the web server sends back an HTTP response. We understood the roles of DNS, URLs, HTTP methods, headers and status codes, learnt about 2-tier and 3-tier architecture, and saw how the Network tab of the Developer Tools lets us watch this process live. This knowledge is the base for building and understanding webpages in the coming experiments.
+Diagram: Restaurant Analogy
+The following diagram explains the client–server model in the simplest way, like ordering food in a restaurant.
