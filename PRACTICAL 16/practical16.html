@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 16 - Pseudo-classes and Pseudo-elements</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:800px;margin:auto;padding:20px;line-height:1.6}
+/* Pseudo-classes */
+a:link{color:#0b5ed7}a:visited{color:#6f42c1}a:hover{color:#d63384;text-decoration:underline}a:active{color:red}
+button:hover{background:#0b5ed7;color:#fff}button:focus{outline:3px solid orange}
+input:focus{border-color:green;background:#f0fff0}input:required{border-left:4px solid crimson}
+input:valid{border-color:green}input:invalid{border-color:crimson}
+li:first-child{font-weight:bold}li:last-child{color:gray}li:nth-child(even){background:#eef}
+tr:nth-child(odd){background:#f5f5f5}p:not(.note){color:#222}
+/* Pseudo-elements */
+h1::before{content:"🎓 "}
+h1::after{content:" ✔";color:green}
+p.first::first-letter{font-size:2.5em;color:crimson;float:left;margin-right:6px}
+p.first::first-line{font-weight:bold}
+::selection{background:gold}
+input::placeholder{color:#999;font-style:italic}
+.required-label::after{content:" *";color:red}
+a[href^="http"]::after{content:" ↗";font-size:.8em}
+.tooltip{position:relative;cursor:help;border-bottom:1px dotted}
+.tooltip::after{content:attr(data-tip);position:absolute;left:0;top:130%;background:#333;color:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}
+.tooltip:hover::after{opacity:1}
+.badge::before{content:"NEW";background:crimson;color:#fff;font-size:.7em;padding:2px 6px;margin-right:6px;border-radius:3px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}
+</style></head><body>
+<h1>Student Portal</h1>
+<p class="first">Pseudo-elements such as ::first-letter and ::first-line style parts of an element without extra HTML. Select this text to see ::selection.</p>
+<p class="note">This paragraph has the class "note" so :not(.note) skips it.</p>
+<h2>Links</h2>
+<p><a href="https://www.w3.org">W3C</a> | <a href="#top">Internal link</a></p>
+<h2>List (nth-child)</h2>
+<ul><li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+<h2>Tooltip (::after with attr())</h2>
+<p><span class="tooltip" data-tip="Cascading Style Sheets">CSS</span></p>
+<p class="badge">Admissions are open</p>
+<h2>Form (:focus, :valid, :invalid)</h2>
+<p><label class="required-label" for="n">Name</label><br><input id="n" required placeholder="Enter your name"></p>
+<button>Hover me</button>
+<h2>Table (nth-child)</h2>
+<table><tr><th>Subject</th><th>Marks</th></tr><tr><td>IWT</td><td>90</td></tr><tr><td>DBMS</td><td>85</td></tr><tr><td>OS</td><td>88</td></tr></table>
+</body></html>
