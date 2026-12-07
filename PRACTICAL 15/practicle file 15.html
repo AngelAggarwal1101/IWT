@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily News Portal</title>
+  <style>
+	* { box-sizing: border-box; }
+	html, body { margin: 0; padding: 0; }
+	body { min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, sans-serif;
+       	font-size: 1rem; background-color: #eceff1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	header { background-color: #b71c1c; color: white; text-align: center; padding: 3vh 2vw; }
+	header h1 { margin: 0; font-size: 2.2rem; }
+	nav { display: flex; justify-content: space-around; background-color: #7f0000; padding: 0.7em; }
+	nav a { color: white; text-decoration: none; font-weight: bold; }
+	main { display: flex; flex-wrap: wrap; gap: 1.2em; padding: 1.2em 3%; }
+	.news { flex: 1 1 45%; background-color: white; border-top: 5px solid #b71c1c; padding: 1em; }
+	.news img { width: 100%; height: 150px; }
+	.news h2 { font-size: 1.2rem; color: #b71c1c; margin: 0.5em 0 0.2em; }
+	.news p { margin: 0.3em 0; font-size: 0.9rem; }
+	aside { flex: 1 1 100%; background-color: #fff9c4; border: 2px dashed #f9a825; padding: 0.8em 1em; }
+	.info { flex: 1 1 100%; background-color: white; padding: 0.6em 1em; border: 1px solid #b71c1c; }
+	.info table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+	.info th { background-color: #b71c1c; color: white; padding: 0.4em; }
+	.info td { border: 1px solid #b71c1c; padding: 0.4em; text-align: center; }
+	footer { margin-top: auto; background-color: #7f0000; color: white; text-align: center; padding: 1em; }
+	/* Tablet */
+	@media (max-width: 768px) {
+  	header h1 { font-size: 1.8rem; }
+  	.news { flex: 1 1 100%; }
+	}
+	/* Mobile */
+	@media (max-width: 480px) {
+  	nav { flex-direction: column; text-align: center; gap: 0.5em; }
+  	header h1 { font-size: 1.4rem; }
+  	.news img { height: 90px; }
+	}
+	@media print { html, body { height: 296mm; } body { min-height: 296mm; overflow: hidden; } @page { size: A4; margin: 0; } }
+  </style>
+</head>
+<body>
+  <header><h1>Daily News Portal</h1><p>Top stories from India and the world</p></header>
+  <nav><a href="#">Home</a><a href="#">Sports</a><a href="#">Technology</a><a href="#">Business</a></nav>
+  <main>
+	<article class="news"><img src="news1.jpg" alt="Top story"><h2>Top Story</h2><p>Major announcement made by the government today.</p></article>
+	<article class="news"><img src="news2.jpg" alt="Sports"><h2>Sports</h2><p>India wins the final match by five wickets.</p></article>
+	<article class="news"><img src="news3.jpg" alt="Technology"><h2>Technology</h2><p>New smartphone with AI camera launched.</p></article>
+	<article class="news"><img src="news4.jpg" alt="Business"><h2>Business</h2><p>Stock market closes higher after strong results.</p></article>
+    <aside><b>Breaking:</b> Heavy rain expected in Punjab over the next two days.</aside>
+	<div class="info">
+  	<h3 style="margin: 4px 0;">Responsive Techniques Used</h3>
+  	<table>
+        <tr><th>Technique</th><th>Example</th></tr>
+        <tr><td>Viewport meta tag</td><td>width=device-width, initial-scale=1.0</td></tr>
+        <tr><td>Relative units</td><td>rem, em, %, vh, vw</td></tr>
+        <tr><td>Breakpoints</td><td>768px (tablet), 480px (mobile)</td></tr>
+        <tr><td>Media query</td><td>@media (max-width: 768px)</td></tr>
+  	</table>
+	</div>
+  </main>
+  <footer>2026 Daily News Portal | Angel Aggarwal</footer>
+</body>
+</html>
