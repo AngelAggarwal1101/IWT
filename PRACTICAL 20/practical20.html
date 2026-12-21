@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+PRACTICAL 20 - CORRECTED VERSION.
+Errors found with DevTools / W3C validator and fixed:
+ 1. Missing <!DOCTYPE html> and lang attribute                 -> added
+ 2. Missing <meta charset> and viewport                         -> added
+ 3. <link rel="stylesheet" href="stlye.css"> (typo, 404)        -> fixed path/name
+ 4. Unclosed <div> and <li>; improper nesting <b><p></b></p>    -> closed/nested properly
+ 5. <img> without alt                                           -> alt added
+ 6. Broken links (href="abuot.html", href="#contcat")           -> corrected
+ 7. CSS: "colour", "font-sise", missing ';' and '}'             -> corrected
+ 8. Misalignment: float without clear, wrong margin/box-sizing  -> flexbox + box-sizing
+Validate at: validator.w3.org and jigsaw.w3.org/css-validator
+-->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XYZ College - Corrected Page</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#222}              /* was: colour */
+header{background:#0f3d6e;color:#fff;padding:20px;text-align:center}
+nav ul{display:flex;justify-content:center;gap:20px;list-style:none;margin:0;padding:10px;background:#e9eef5}
+nav a{text-decoration:none;color:#0f3d6e;font-size:16px}             /* was: font-sise */
+.container{display:flex;flex-wrap:wrap;gap:20px;max-width:1000px;margin:20px auto;padding:0 15px}
+main{flex:3 1 400px}aside{flex:1 1 200px;background:#f3f3f3;padding:15px}
+img{max-width:100%;height:auto}
+footer{clear:both;background:#222;color:#fff;text-align:center;padding:12px}
+</style></head><body>
+<header><h1>XYZ College of Technology</h1></header>
+<nav><ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>              <!-- was abuot.html -->
+<li><a href="#contact">Contact</a></li>          <!-- was #contcat -->
+<li><a href="https://www.w3.org" target="_blank" rel="noopener">W3C</a></li>
+</ul></nav>
+<div class="container">
+<main id="home"><h2>Welcome</h2>
+<p><b>Admissions</b> are open for 2026.</p>      <!-- was <b><p></b></p> -->
+<img src="https://via.placeholder.com/600x200" alt="College campus building">
+<section id="about"><h2>About</h2><p>We offer B.Tech and M.Tech programs.</p></section></main>
+<aside id="contact"><h3>Contact</h3><p>Email: info@xyz.edu</p></aside>
+</div>
+<footer>&copy; 2026 XYZ College</footer>
+</body></html>
