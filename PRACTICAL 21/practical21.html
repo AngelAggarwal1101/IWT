@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Fest 2026 - Optimized Event Page</title>
+<meta name="description" content="Annual college tech fest with events, gallery and video.">
+<!-- OPTIMIZATION CHECKLIST (Practical 21)
+ 1. Compress images (TinyPNG/Squoosh); use WebP/AVIF with JPEG fallback via <picture>
+ 2. width/height attributes prevent layout shift; loading="lazy" for below-the-fold images
+ 3. srcset/sizes serve smaller images on mobile
+ 4. Minify CSS/JS; load non-critical JS with defer
+ 5. preload the hero image; preconnect to external hosts
+ 6. Video: preload="none" + poster; audio: preload="none"
+ 7. Test: Chrome, Firefox, Edge, Safari + DevTools device toolbar (320, 768, 1366 px)
+ 8. Measure: Lighthouse, Network tab (size, load time), caniuse.com for compatibility
+-->
+<link rel="preload" as="image" href="images/hero-800.webp">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;line-height:1.5}
+header{background:#4c1d95;color:#fff;text-align:center;padding:20px}
+.hero img{width:100%;height:auto;display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:15px}
+.gallery img{width:100%;height:auto;border-radius:8px;background:#ddd}
+.media{max-width:800px;margin:auto;padding:15px}
+video{width:100%;height:auto}
+footer{background:#222;color:#fff;text-align:center;padding:12px}
+@media(max-width:600px){header h1{font-size:1.4rem}}
+</style></head><body>
+<header><h1>Tech Fest 2026</h1><p>15-17 March | Main Auditorium</p></header>
+<section class="hero">
+<picture>
+<source type="image/webp" srcset="images/hero-400.webp 400w, images/hero-800.webp 800w, images/hero-1600.webp 1600w" sizes="100vw">
+<img src="images/hero-800.jpg" width="1600" height="600" alt="Students at the opening ceremony" fetchpriority="high">
+</picture></section>
+<section class="gallery" aria-label="Event gallery">
+<img src="images/g1-400.webp" width="400" height="300" alt="Hackathon teams" loading="lazy">
+<img src="images/g2-400.webp" width="400" height="300" alt="Robotics contest" loading="lazy">
+<img src="images/g3-400.webp" width="400" height="300" alt="Cultural night" loading="lazy">
+</section>
+<section class="media"><h2>Highlights</h2>
+<video controls preload="none" poster="images/poster.webp" width="800" height="450">
+<source src="media/highlights.webm" type="video/webm"><source src="media/highlights.mp4" type="video/mp4">Your browser does not support video.</video>
+<h3>Theme Song</h3>
+<audio controls preload="none"><source src="media/theme.mp3" type="audio/mpeg">Your browser does not support audio.</audio></section>
+<footer>&copy; 2026 Tech Fest</footer>
+<script defer>
+/* Fallback for browsers without native lazy loading */
+if(!('loading' in HTMLImageElement.prototype)){document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');}
+</script>
+</body></html>
