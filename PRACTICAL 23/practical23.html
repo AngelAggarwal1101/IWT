@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+PRACTICAL 23 - MAINTENANCE CHECKLIST
+ 1. Update content (news, dates, faculty, notices) -> see "Last updated" below
+ 2. Broken links: check manually, or use W3C Link Checker (validator.w3.org/checklink), or DevTools Network tab for 404s
+ 3. Validate HTML (validator.w3.org) and CSS (jigsaw.w3.org/css-validator)
+ 4. Accessibility: Lighthouse > Accessibility, keyboard Tab test, alt text, contrast
+ 5. Responsive test: DevTools device toolbar at 320px, 768px, 1280px
+ 6. Commit and push; confirm GitHub Pages rebuilds
+-->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Website - Maintained Version</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;line-height:1.6;color:#111}
+a{color:#0b5ed7}a:focus,button:focus{outline:3px solid #f59e0b;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:6px}
+header{background:#14532d;color:#fff;padding:20px;text-align:center}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;list-style:none;padding:10px;margin:0;background:#dcfce7}
+main{max-width:900px;margin:auto;padding:15px}
+.news{border-left:5px solid #14532d;padding:8px 12px;background:#f0fdf4;margin-bottom:10px}
+img{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}
+td,th{border:1px solid #999;padding:8px}
+footer{background:#1c1917;color:#fff;text-align:center;padding:12px}
+#report{background:#fef9c3;padding:10px;margin-top:10px}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><h1>Green Valley College</h1><p>Last updated: <time datetime="2026-12-08">8 December 2026</time></p></header>
+<nav aria-label="Main"><ul>
+<li><a href="#main">Home</a></li><li><a href="#notices">Notices</a></li><li><a href="#links">Link Check</a></li>
+</ul></nav>
+<main id="main">
+<section id="notices"><h2>Latest Notices (updated)</h2>
+<div class="news"><strong>Semester exams</strong> begin on 5 January 2027.</div>
+<div class="news"><strong>Winter break</strong> from 24 to 31 December 2026.</div>
+<img src="https://via.placeholder.com/600x200" alt="Green Valley College main gate" width="600" height="200"></section>
+<section id="links"><h2>Link Checker</h2>
+<p>Click to test every link on this page for broken (404) targets.</p>
+<button id="chk">Check links</button><div id="report" aria-live="polite">No check run yet.</div></section>
+<section><h2>Timetable</h2><table><caption>Week schedule</caption>
+<tr><th scope="col">Day</th><th scope="col">Subject</th></tr><tr><td>Mon</td><td>IWT</td></tr><tr><td>Tue</td><td>DBMS</td></tr></table></section>
+</main>
+<footer>&copy; 2026 Green Valley College</footer>
+<script>
+document.getElementById('chk').onclick=async()=>{
+ const out=document.getElementById('report');out.textContent='Checking...';
+ const links=[...document.querySelectorAll('a[href]')].filter(a=>!a.getAttribute('href').startsWith('#'));
+ let bad=[];
+ for(const a of links){try{const r=await fetch(a.href,{method:'HEAD',mode:'no-cors'});}catch(e){bad.push(a.href)}}
+ out.textContent=bad.length?'Broken: '+bad.join(', '):'Checked '+links.length+' external/page links. In-page anchors verified: '+
+ [...document.querySelectorAll('a[href^="#"]')].every(a=>document.querySelector(a.getAttribute('href')))+'.';
+};
+</script>
+</body></html>
